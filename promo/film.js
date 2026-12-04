@@ -469,6 +469,8 @@
   // [time, punch (extra scale), aim x, aim y, roll (deg), shake (px)]; aims of null are resolved after layout
   var HITS = [
     [2.25, 0.045, 960, 640, 0, 5],       // the thread hits, PEARL rises
+    [7.2, 0.018, 640, 600, 0, 3],        // the cut-in
+    [21.6, 0.018, 600, 640, 0, 3],       // the cut-in before the click
     [4.8, 0.03, 960, 540, 0, 3],         // through the P
     [10.05, 0.022, 960, 540, 0.15, 4],   // the whip lands
     [11.05, 0.012, 534, 900, 0, 2],      // shade pearls drop
@@ -480,8 +482,40 @@
     [28.8, 0.035, 960, 540, 0, 4],       // the end card
     [30.25, 0.026, null, null, 0, 3]     // the sparkle
   ];
+  // framing: the camera never sits still. A slow push through every scene, and cut-ins on the bar
+  // lines of the longest holds. [from, to, scale from, scale to, aim x, aim y]
+  var FRAMING = [
+    [0.0, 4.8, 1.0, 1.08, 960, 560],      // into the pearls, through the impact
+    [4.8, 7.2, 1.0, 1.035, 960, 540],
+    [7.2, 9.3, 1.13, 1.08, 640, 600],     // cut in on the bar: closer on the face and the line
+    [9.3, 9.6, 1.08, 1.0, 640, 600],      // eased out under the whip
+    [9.6, 14.0, 1.0, 1.045, 1100, 520],
+    [14.0, 18.9, 1.0, 1.05, 1250, 560],
+    [19.2, 21.6, 1.0, 1.03, 960, 540],
+    [21.6, 23.44, 1.1, 1.15, 600, 640],   // cut in on the bar: closing on the button before the click
+    [23.44, 24.0, 1.15, 1.15, 600, 640],
+    [24.0, 28.3, 1.0, 1.04, 960, 520],
+    [28.8, 36.0, 1.0, 1.06, 960, 520]     // a long, slow push on the end card
+  ];
+  function framing(t) {
+    for (var i = 0; i < FRAMING.length; i++) {
+      var f = FRAMING[i];
+      if (t >= f[0] && t < f[1]) return [lerp(f[2], f[3], E.soft(seg(t, f[0], f[1]))), f[4], f[5]];
+    }
+    return [1, W / 2, H / 2];
+  }
+  // the picture breathes with the kick: beats 1 and 3 in the collections, every beat in the drop
+  var PULSES = [];
+  [2, 3].forEach(function (b) { PULSES.push(4.8 + b * 2.4, 4.8 + b * 2.4 + 1.2); });
+  [8, 9].forEach(function (b) { for (var q = 0; q < 4; q++) PULSES.push(4.8 + b * 2.4 + q * 0.6); });
+  PULSES = PULSES.filter(function (p) { return [24.6, 25.2, 25.8].indexOf(+p.toFixed(2)) < 0; });
+
   function camera(t) {
     var k = 0, ax = 0, ay = 0, wsum = 0, roll = 0, sx = 0, sy = 0;
+    for (var j = 0; j < PULSES.length; j++) {
+      var dp = t - PULSES[j];
+      if (dp >= 0 && dp < 0.5) { var wp = 0.006 * (1 - Math.exp(-dp / 0.012)) * Math.exp(-dp / 0.09); k += wp; ax += 960 * wp; ay += 540 * wp; wsum += wp; }
+    }
     for (var i = 0; i < HITS.length; i++) {
       var h = HITS[i], d = t - h[0];
       if (d < 0 || d > 1.6) continue;
@@ -495,30 +529,36 @@
       sy += sh * Math.sin(d * 57 + i * 2.9);
     }
     if (wsum > 0) { ax /= wsum; ay /= wsum; } else { ax = W / 2; ay = H / 2; }
-    var s = 1 + k, th = roll * Math.PI / 180;
+    // compose: the framing, then the punch on top of it. Both scale about points inside the frame,
+    // so the result always covers it; the centre's image gives the translation
+    var fr = framing(t), sf = fr[0], sp = 1 + k;
+    var cx = fr[1] + (W / 2 - fr[1]) * sf, cy = fr[2] + (H / 2 - fr[2]) * sf;
+    cx = ax + (cx - ax) * sp; cy = ay + (cy - ay) * sp;
+    var s = sf * sp, th = roll * Math.PI / 180;
     // the scaled frame must still cover the stage after roll and shake
     var mx = (s - 1) * W / 2 - Math.abs(th) * H / 2, my = (s - 1) * H / 2 - Math.abs(th) * W / 2;
-    var tx = (W / 2 - ax) * (s - 1) + sx, ty = (H / 2 - ay) * (s - 1) + sy;
+    var tx = cx - W / 2 + sx, ty = cy - H / 2 + sy;
     tx = clamp(tx, -Math.max(0, mx), Math.max(0, mx));
     ty = clamp(ty, -Math.max(0, my), Math.max(0, my));
-    cam.style.transform = k < 1e-4 ? 'none' :
+    cam.style.transform = s < 1 + 1e-4 ? 'none' :
       'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) translate(960px,540px) rotate(' + roll.toFixed(3) + 'deg) scale(' + s.toFixed(4) + ') translate(-960px,-540px)';
   }
 
   /* ---------------- lens: chromatic fringe on the fastest moments (applied by the renderer) ---------------- */
   function lens(t) {
     var ca = 0;
-    [[2.25, 1], [4.8, 1.2], [23.5, 1.1], [24.6, 0.7], [25.2, 0.7], [25.8, 0.8], [28.8, 0.8]].forEach(function (h) {
+    [[2.25, 1], [4.8, 1.2], [7.2, 0.5], [21.6, 0.5], [23.5, 1.1], [24.6, 0.7], [25.2, 0.7], [25.8, 0.8], [28.8, 0.8]].forEach(function (h) {
       var d = t - h[0];
       if (d >= 0) ca += h[1] * Math.exp(-d / 0.14);
     });
     ca += Math.min(1.4, (Math.abs(vel(x2At, t)) + Math.abs(vel(x3At, t)) + Math.abs(vel(y4At, t)) + Math.abs(vel(y5At, t))) / 500);
     ca += 1.4 * E.inC(seg(t, 4.2, 4.8)) * (t < 4.8 ? 1 : 0);
+    ca += 1.2 * E.inC(seg(t, 28.3, 28.85)) * (t < 28.85 ? 1 : 0);   // the zoom into the end card
     return { ca: Math.min(2.2, ca) * 3 };   // fringe at the corners, in px
   }
 
   // sub-frames per output frame: more where things move fastest
-  var HOT = [[2.1, 3.5], [3.7, 4.9], [9.2, 10.15], [13.9, 14.7], [18.8, 19.75], [23.35, 24.45], [28.85, 30.6]];
+  var HOT = [[2.1, 3.5], [3.7, 4.9], [7.15, 7.3], [9.2, 10.15], [13.9, 14.7], [18.8, 19.75], [21.55, 21.7], [23.35, 24.45], [28.15, 30.6]];
   function samples(frame) {
     var t = frame / FPS;
     for (var i = 0; i < HOT.length; i++) if (t >= HOT[i][0] && t <= HOT[i][1]) return 8;
@@ -755,8 +795,10 @@
     var on6 = t >= 23.9 && t < 28.95;
     show(S.s6, on6);
     if (on6) {
-      var out6 = E.inC(seg(t, 28.35, 28.85));
-      S.s6.style.opacity = (1 - out6).toFixed(3);
+      // zoom transition: the devices rush at the lens as the end card lands
+      var zin = E.inQ(seg(t, 28.2, 28.85)), out6 = 0;
+      S.s6.style.opacity = (1 - E.inC(seg(t, 28.5, 28.85))).toFixed(3);
+      S.s6.style.transform = zin > 0 ? 'scale(' + (1 + 2.2 * zin).toFixed(4) + ')' : 'none';
       var orbit = E.soft(seg(t, 23.95, 28.8));
       var lq = E.out(seg(t, 23.95, 25.1));
       $('#laptop').style.transform = 'translate3d(0,' + ((1 - lq) * 170 - out6 * 30).toFixed(1) + 'px,' + (lerp(-520, 0, lq) - out6 * 260).toFixed(1) + 'px) rotateX(' + lerp(14, 4, orbit).toFixed(2) + 'deg) rotateY(' + lerp(-19, -5, orbit).toFixed(2) + 'deg)';
@@ -781,6 +823,8 @@
     show(S.s7, on7);
     if (on7) {
       S.s7.style.opacity = E.outC(seg(t, 28.45, 29.0)).toFixed(3);
+      var zl = E.outQ(seg(t, 28.55, 29.6));
+      S.s7.style.transform = zl < 1 ? 'scale(' + lerp(1.4, 1, zl).toFixed(4) + ')' : 'none';
       pearls7(floatPearls(DEF7, t, 28.7, [-(t - 28.4) * 7, -(t - 28.4) * 3]), t);
       var sq7 = E.out(seg(t, 28.6, 29.9));
       css($('#s7silk'), { opacity: sq7.toFixed(3), transform: 'translateY(' + ((1 - sq7) * 100).toFixed(1) + 'px)' });
