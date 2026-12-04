@@ -3,389 +3,366 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LAPIS — Colour is the statement</title>
-  <meta name="description" content="LAPIS is a colour house. Lipstick, pigment and skin milled finer than light. Paint the colour on, try every shade on real skin, and wear it like a statement." />
-  <meta name="theme-color" content="#0d0c0f" />
+  <title>PEARL — The Art of Beauty</title>
+  <meta name="description" content="PEARL is more than makeup. Luxury in every shade, a makeup studio for every look, and professional sessions with our expert artists." />
+  <meta name="theme-color" content="#0f0b08" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/img/hero-red-lips.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/hero-model.webp" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-<!-- shared SVG: chrome for the lipsticks, bristle filter for every brush stroke -->
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="chrome" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" />
-      <stop offset=".2" stop-color="#c6c8d0" />
-      <stop offset=".44" stop-color="#fbfbfd" />
-      <stop offset=".62" stop-color="#8a8c96" />
-      <stop offset=".84" stop-color="#e6e7ec" />
-      <stop offset="1" stop-color="#70727c" />
-    </linearGradient>
-    <linearGradient id="lacquer" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#5f6dff" />
-      <stop offset=".3" stop-color="#2b3df5" />
-      <stop offset=".55" stop-color="#1622a0" />
-      <stop offset=".75" stop-color="#2533d6" />
-      <stop offset="1" stop-color="#0c1260" />
-    </linearGradient>
-    <linearGradient id="bulletShine" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".55" />
-      <stop offset=".4" stop-color="#fff" stop-opacity="0" />
-      <stop offset="1" stop-color="#000" stop-opacity=".35" />
-    </linearGradient>
-    <filter id="bristle" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.42" numOctaves="2" seed="4" result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-    <filter id="bristleFine" x="-10%" y="-40%" width="120%" height="180%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.6" numOctaves="2" seed="9" result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><path d="M9 8V6.5a3 3 0 016 0V8" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path class="mouse-wheel" d="M12 7v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" /></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3c.4 2.6 2 4.3 4.6 4.6v3a7.6 7.6 0 01-4.5-1.5v6.3a5.6 5.6 0 11-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 102 2.5V3H14z" fill="currentColor" /></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8zM10 15V9l5.2 3L10 15z" fill="currentColor" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" fill="currentColor" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.6 19.3c-.1-.8-.2-2.1 0-3l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.5-1.8-4.3-4.4-4.3-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-1 2.2-1.4 2.9A10 10 0 1012 2z" fill="currentColor" /></symbol>
   </defs>
 </svg>
 
 <!-- ============ LOADER ============ -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-word"><span class="lw-base">LAPIS</span><span class="lw-fill" id="loaderFill">LAPIS</span></div>
-  <div class="loader-meta"><span>Grinding pigment</span><span id="loaderNum">000</span></div>
+  <div class="loader-curtain loader-top"></div>
+  <div class="loader-curtain loader-bottom"></div>
+  <div class="loader-core">
+    <p class="loader-word"><span class="lw-base">PEARL</span><span class="lw-fill" id="loaderFill">PEARL</span></p>
+    <div class="loader-thread"><span class="loader-bead" id="loaderBead"></span></div>
+    <p class="loader-num"><span id="loaderNum">0</span>%</p>
+  </div>
 </div>
 
-<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-label" id="cursorLabel"></span></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-pearl"></span><span class="cursor-label" id="cursorLabel"></span></div>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ NAV ============ -->
-<header class="nav" id="nav" data-on="dark">
-  <a class="nav-logo" href="#top" aria-label="LAPIS, back to top">LAPIS<sup>®</sup></a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="#tryon"><span>Try on</span></a>
-    <a href="#shop"><span>Shop</span></a>
-    <a href="#lookbook"><span>Lookbook</span></a>
-    <a href="#ritual"><span>Ritual</span></a>
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="PEARL, back to top">PEARL<svg class="logo-spark" aria-hidden="true"><use href="#i-spark" /></svg></a>
+
+  <!-- the liquid pearl navigation: six pearls on a thread that melt into one drop as you scroll, and split again when you reach for them -->
+  <nav class="pnav" id="pnav" aria-label="Primary">
+    <span class="pnav-thread" aria-hidden="true"></span>
+    <canvas class="pnav-gl" id="pnavGL" aria-hidden="true"></canvas>
+    <ul class="pnav-list" id="pnavList">
+      <li><a href="#home"><span>Home</span></a></li>
+      <li><a href="#shop" data-action="shop"><span>Shop</span></a></li>
+      <li><a href="#collections"><span>Collections</span></a></li>
+      <li><a href="#studio"><span>Makeup Studio</span></a></li>
+      <li><a href="#about"><span>About</span></a></li>
+      <li><a href="#contact"><span>Contact</span></a></li>
+    </ul>
+    <span class="pnav-now" id="pnavNow" aria-hidden="true">Home</span>
   </nav>
-  <div class="nav-right">
-    <button class="nav-bag" id="bagBtn" aria-label="Open bag"><span>Bag</span><span class="nav-bag-count" id="bagCount">0</span></button>
-    <!-- the menu is a lipstick: it twists up as you read, and its bullet takes each section's shade -->
-    <button class="lipstick" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-      <span class="lipstick-label" aria-hidden="true"><span>Menu</span><span>Close</span></span>
-      <svg class="lipstick-svg" viewBox="0 0 150 44" aria-hidden="true">
-        <g class="ls-move" id="lsMove">
-          <rect x="44" y="12" width="40" height="20" rx="1.5" fill="url(#chrome)" />
-          <path class="ls-bullet" d="M50 12 H20 C12 12 7 17 5 27 L4 32 H50 Z" />
-          <path d="M50 12 H20 C12 12 7 17 5 27 L4 32 H50 Z" fill="url(#bulletShine)" />
-        </g>
-        <rect x="66" y="8" width="14" height="28" rx="2" fill="url(#chrome)" />
-        <rect x="78" y="6" width="68" height="32" rx="5" fill="url(#lacquer)" />
-        <rect x="78" y="6" width="68" height="32" rx="5" fill="none" stroke="url(#chrome)" stroke-width="1.5" />
-        <rect class="ls-cap" x="80" y="10" width="62" height="3" rx="1.5" fill="#fff" opacity=".35" />
-      </svg>
-    </button>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"><svg><use href="#i-search" /></svg></button>
+    <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open bag, 0 items"><svg><use href="#i-bag" /></svg><span class="bag-count" id="bagCount">0</span></button>
+    <button class="btn-outline btn-book magnetic" data-book><span>Book a Session</span><svg><use href="#i-arrow" /></svg></button>
   </div>
 </header>
 
-<!-- ============ MENU : painted across the screen ============ -->
-<div class="menu" id="menu" aria-hidden="true" inert>
-  <svg class="menu-paint" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-    <path pathLength="1" d="M-160 60 L1160 150 L-160 330 L1160 430 L-160 610 L1160 700 L-160 880 L1160 980" />
-  </svg>
-  <div class="menu-inner">
-    <ol class="menu-links">
-      <li><a href="#tryon" data-img="assets/tryon/amara.webp" style="--sw:#b3121f"><span class="ml-no">01</span><span class="ml-txt">Try on</span><span class="ml-sub">every shade, on real skin</span></a></li>
-      <li><a href="#shop" data-img="assets/img/card-lipstick-pink.webp" style="--sw:#cf7586"><span class="ml-no">02</span><span class="ml-txt">Shop</span><span class="ml-sub">eight things, done properly</span></a></li>
-      <li><a href="#lookbook" data-img="assets/img/look-blue.webp" style="--sw:#6e2433"><span class="ml-no">03</span><span class="ml-txt">Lookbook</span><span class="ml-sub">seen on skin</span></a></li>
-      <li><a href="#ritual" data-img="assets/img/skin-dropper.webp" style="--sw:#a94a32"><span class="ml-no">04</span><span class="ml-txt">Ritual</span><span class="ml-sub">milled finer than light</span></a></li>
-      <li><a href="#atelier" data-img="assets/img/look-lipstick.webp" style="--sw:#e0503c"><span class="ml-no">05</span><span class="ml-txt">Atelier</span><span class="ml-sub">first access to every shade</span></a></li>
-    </ol>
-    <figure class="menu-preview" aria-hidden="true">
-      <img id="menuImg" src="assets/tryon/amara.webp" alt="" />
-      <figcaption id="menuCap">every shade, on real skin</figcaption>
-    </figure>
-    <div class="menu-foot">
-      <p>Vegan · Cruelty-free · Refillable</p>
-      <p><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Pinterest</a></p>
-    </div>
-  </div>
+<!-- mobile: the same liquid pearl waits at your thumb and fans out into the menu -->
+<div class="mnav" id="mnav">
+  <div class="mnav-veil" id="mnavVeil"></div>
+  <canvas class="mnav-gl" id="mnavGL" aria-hidden="true"></canvas>
+  <ul class="mnav-list" id="mnavList" aria-label="Primary">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#shop" data-action="shop">Shop</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="mnav-home" id="mnavHome" aria-hidden="true"></span>
+  <button class="mnav-btn" id="mnavBtn" aria-expanded="false" aria-controls="mnavList" aria-label="Open menu"><span id="mnavNow">Menu</span></button>
 </div>
 
 <main id="main">
 
-  <!-- ============ HERO : paint the colour on ============ -->
-  <section class="hero" id="top" data-theme="dark" aria-label="Introduction">
-    <canvas class="hero-canvas" id="fluid" aria-hidden="true"></canvas>
-    <div class="hero-photo" id="heroPhoto">
-      <img class="hero-img hero-img-bw" src="assets/img/hero-red-lips.webp" alt="Ava, LAPIS campaign face, wearing Rouge Lapis matte lipstick" fetchpriority="high" />
-      <canvas class="hero-mask" id="heroMask" aria-hidden="true"></canvas>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home" data-tone="dark" aria-label="PEARL, the art of beauty">
+    <div class="hero-media" id="heroMedia">
+      <img src="assets/img/hero-model.webp" alt="PEARL model with glowing bronze makeup, eyes closed, wearing a pearl headpiece and pearl earrings" fetchpriority="high" />
     </div>
+    <canvas class="hero-gl" id="heroGL" aria-hidden="true"></canvas>
 
     <div class="hero-copy">
-      <p class="hero-kicker"><span>Collection N°01</span><span>Lapis Ultramarine</span></p>
-      <h1 class="hero-title">
-        <span class="ht-line"><span class="ht-word">Colour</span></span>
-        <span class="ht-line ht-mid"><span class="ht-word"><em>is the</em></span></span>
-        <span class="ht-line ht-blend"><span class="ht-word">statement.</span></span>
-      </h1>
-      <p class="hero-sub">Lipstick, pigment and skin milled finer than light. Everything on this page is black and white until <em>you</em> add colour.</p>
+      <p class="hero-pre" data-hero="1">More than makeup...</p>
+      <h1 class="hero-title" id="heroTitle" aria-label="PEARL"><span class="ht-l" aria-hidden="true">P</span><span class="ht-l" aria-hidden="true">E</span><span class="ht-l" aria-hidden="true">A</span><span class="ht-l" aria-hidden="true">R</span><span class="ht-l" aria-hidden="true">L</span></h1>
+      <p class="hero-tag" data-hero="2"><em>The Art of Beauty</em><span class="hero-tag-line"></span><svg class="hero-swash" viewBox="0 0 300 60" aria-hidden="true"><path pathLength="1" d="M10 6 C40 34 90 44 160 40 C210 37 250 30 296 22" /></svg></p>
+      <p class="hero-text" data-hero="3">Enhance your natural glow with luxury, elegance and confidence.</p>
+      <a class="btn-pill magnetic" href="#collections" data-hero="4"><span>Shop the Collection</span><i><svg><use href="#i-arrow" /></svg></i></a>
     </div>
 
-    <p class="hero-hint" id="heroHint"><span class="hint-dot"></span><span class="hint-txt">Brush across her face to apply colour</span></p>
+    <a class="scroll-down" href="#collections" aria-label="Scroll down to the collections"><span>Scroll Down</span><i></i><svg><use href="#i-mouse" /></svg></a>
+  </section>
 
-    <div class="hero-foot">
-      <p class="hero-credit"><span>Worn</span> Velvet Lip in Rouge Lapis 01</p>
-      <a class="hero-scroll" href="#manifesto" aria-label="Scroll to the story"><span></span></a>
-      <a class="hero-shop link-swipe" href="#tryon">Try it on yourself →</a>
+  <!-- a ribbon of satin flows between the hero and the collection -->
+  <div class="silk-band silk-hero" aria-hidden="true"><canvas id="silkA"></canvas></div>
+
+  <!-- ============ COLLECTIONS ============ -->
+  <section class="coll" id="collections" data-tone="dark">
+    <div class="coll-copy">
+      <p class="label" data-reveal><svg><use href="#i-spark" /></svg><span>Our Collections</span><i></i></p>
+      <div class="coll-slides" id="collSlides" aria-live="polite">
+        <div class="coll-slide is-on" data-focus="0.5,0.5,1">
+          <h2 class="sec-title">Luxury<br />in Every Shade</h2>
+          <p class="sec-text">Discover our premium makeup collection designed for every skin tone and every mood.</p>
+        </div>
+        <div class="coll-slide" data-focus="0.14,0.5,1.5" aria-hidden="true">
+          <h2 class="sec-title">Second-Skin<br />Foundation</h2>
+          <p class="sec-text">Weightless coverage in forty shades, with a pearl-light finish that breathes all day.</p>
+        </div>
+        <div class="coll-slide" data-focus="0.28,0.52,1.55" aria-hidden="true">
+          <h2 class="sec-title">Velvet<br />Lip Colour</h2>
+          <p class="sec-text">Rich, creamy colour that stays soft and true for twelve hours.</p>
+        </div>
+        <div class="coll-slide" data-focus="0.74,0.5,1.42" aria-hidden="true">
+          <h2 class="sec-title">The Artist's<br />Edit</h2>
+          <p class="sec-text">Hand-finished brushes and a six-shade bronze palette for sculpted, glowing eyes.</p>
+        </div>
+      </div>
+      <a class="link-arrow" href="#shop" data-action="shop"><span>Explore All Collections</span><svg><use href="#i-arrow" /></svg></a>
+    </div>
+
+    <div class="coll-stage" id="collStage">
+      <div class="coll-frame" id="collFrame">
+        <img src="assets/img/collection.webp" alt="The PEARL collection: foundation, lipstick, pressed powder compact, brushes and an eyeshadow palette on a reflective surface among pearls" loading="lazy" />
+        <span class="coll-sheen"></span>
+      </div>
+    </div>
+
+    <div class="coll-ctrl">
+      <span class="coll-line" aria-hidden="true"></span>
+      <button class="round-btn" id="collPrev" aria-label="Previous slide"><svg><use href="#i-up" /></svg></button>
+      <p class="coll-count"><span id="collNow">1</span> / 4</p>
+      <button class="round-btn" id="collNext" aria-label="Next slide"><svg><use href="#i-down" /></svg></button>
+      <svg class="coll-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="1" /></svg>
     </div>
   </section>
 
-  <!-- ============ MANIFESTO : text that fills as you read ============ -->
-  <section class="manifesto" id="manifesto" data-theme="light">
-    <p class="kicker"><span>(01)</span> The house</p>
-    <p class="mf-text" id="mfText">Long before us, Egypt ground <span class="mf-img"><img src="assets/img/eyes-palette.webp" alt="" loading="lazy" /></span> lapis lazuli into eye colour. Colour was never decoration. It was a <em>decision.</em> We make fewer shades, milled <span class="mf-img"><img src="assets/img/card-powder.webp" alt="" loading="lazy" /></span> finer than light, for faces that refuse to <em>whisper.</em></p>
-    <div class="mf-stats">
-      <div class="stat"><b data-count="3">0</b><span class="stat-unit">µm</span><p>pigment, milled until it disappears into skin</p></div>
-      <div class="stat"><b data-count="12">0</b><span class="stat-unit">h</span><p>of wear, through dinner, tears and the after-party</p></div>
-      <div class="stat"><b data-count="100">0</b><span class="stat-unit">%</span><p>vegan, cruelty-free, refillable cases</p></div>
+  <!-- ============ MAKEUP STUDIO ============ -->
+  <section class="studio" id="studio" data-tone="warm">
+    <div class="studio-media" data-reveal>
+      <img src="assets/img/studio-model.webp" alt="Model with a sheer black veil, glossy nude lips and pearl drop earrings" loading="lazy" />
+    </div>
+    <div class="studio-copy">
+      <p class="label" data-reveal><svg><use href="#i-spark" /></svg><span>Makeup Studio</span><i></i></p>
+      <h2 class="sec-title" data-split>Find Your<br />Perfect Look</h2>
+      <p class="sec-text" data-reveal>Get inspired, explore stunning makeup looks and beauty tips.</p>
+      <button class="btn-pill btn-sm magnetic" data-look="0" data-reveal><span>Explore Looks</span><i><svg><use href="#i-arrow" /></svg></i></button>
+    </div>
+    <div class="looks" id="looks">
+      <button class="look" data-look="0" aria-label="Open the Golden Hour look">
+        <img src="assets/img/look-1.webp" alt="" loading="lazy" />
+        <span class="look-cap"><b>Golden Hour</b><small>Bronze lids, glossy nude</small></span>
+        <span class="look-sheen"></span>
+      </button>
+      <button class="look" data-look="1" aria-label="Open the Ruby Night look">
+        <img src="assets/img/look-2.webp" alt="" loading="lazy" />
+        <span class="look-cap"><b>Ruby Night</b><small>Smoked copper, deep red lip</small></span>
+        <span class="look-sheen"></span>
+      </button>
+      <button class="look" data-look="2" aria-label="Open the Bridal Pearl look">
+        <img src="assets/img/look-3.webp" alt="" loading="lazy" />
+        <span class="look-cap"><b>Bridal Pearl</b><small>Soft glow, pearl crown</small></span>
+        <span class="look-sheen"></span>
+      </button>
     </div>
   </section>
 
-  <!-- ============ TRY ON ============ -->
-  <section class="tryon" id="tryon" data-theme="blue">
-    <header class="sec-head">
-      <p class="kicker"><span>(02)</span> Try on</p>
-      <h2 class="sec-title">Wear it before <em>you own it.</em></h2>
-      <p class="sec-sub">Pick a shade and watch it swiped onto real lips, on three skin tones. No filters, no guessing.</p>
-    </header>
-
-    <div class="to-grid">
-      <div class="to-stage">
-        <div class="to-frame" id="toFrame">
-          <img class="to-img" id="toImg" src="assets/tryon/ava.webp" alt="Ava wearing the selected shade" />
-          <canvas class="to-canvas" id="toCanvas" aria-hidden="true"></canvas>
-          <div class="to-css" id="toCss" aria-hidden="true"></div>
-          <span class="to-tag" id="toTag">Rouge Lapis · Matte</span>
-          <button class="to-hold" id="toHold" type="button">Hold to compare</button>
-        </div>
-        <div class="to-models" role="radiogroup" aria-label="Model">
-          <button role="radio" aria-checked="true" class="is-on" data-model="ava"><img src="assets/tryon/ava.webp" alt="" /><span>Ava</span></button>
-          <button role="radio" aria-checked="false" data-model="noor"><img src="assets/tryon/noor.webp" alt="" /><span>Noor</span></button>
-          <button role="radio" aria-checked="false" data-model="amara"><img src="assets/tryon/amara.webp" alt="" /><span>Amara</span></button>
-        </div>
+  <!-- ============ BOOK A SESSION + ABOUT ============ -->
+  <section class="duo">
+    <article class="book" id="book" data-tone="dark">
+      <div class="book-media" id="bookMedia">
+        <img src="assets/img/powder-brush.webp" alt="A brush lifting a cloud of loose powder from a jar, with pearls on the table" loading="lazy" />
+        <canvas class="powder" id="powder" aria-hidden="true"></canvas>
       </div>
-
-      <div class="to-panel">
-        <p class="to-line"><span>Velvet Lip</span><span id="toIndex">01 / 08</span></p>
-        <div class="to-shades" id="toShades" role="radiogroup" aria-label="Shade">
-          <button role="radio" aria-checked="true" class="is-on" style="--c:#b3121f" data-name="Rouge Lapis" data-desc="The signature. A blue-based red that makes teeth look whiter and rooms look smaller."><i></i><span>01</span></button>
-          <button role="radio" aria-checked="false" style="--c:#6e2433" data-name="Fig Leaf" data-desc="Crushed berry with a velvet bite. Deep, forgiving, impossible to forget."><i></i><span>02</span></button>
-          <button role="radio" aria-checked="false" style="--c:#b97862" data-name="Nude Silk" data-desc="Your lips, but rested. A warm nude that never washes you out."><i></i><span>03</span></button>
-          <button role="radio" aria-checked="false" style="--c:#a94a32" data-name="Terracotta" data-desc="Sun-baked clay with a little heat underneath."><i></i><span>04</span></button>
-          <button role="radio" aria-checked="false" style="--c:#cf7586" data-name="Rosewater" data-desc="A soft pink with a cool, clean edge. Office to opera."><i></i><span>05</span></button>
-          <button role="radio" aria-checked="false" style="--c:#4f1a35" data-name="Plum Velours" data-desc="Midnight plum. Wear it like a secret you want people to ask about."><i></i><span>06</span></button>
-          <button role="radio" aria-checked="false" style="--c:#e0503c" data-name="Coral Riot" data-desc="Loud, warm and unapologetic. Summer in one swipe."><i></i><span>07</span></button>
-          <button role="radio" aria-checked="false" style="--c:#2a39d8" data-name="Cobalt Kiss" data-desc="Our statement. Ground lapis, worn on the mouth. Not for the shy."><i></i><span>08</span></button>
-        </div>
-        <h3 class="to-name" id="toName">Rouge Lapis</h3>
-        <p class="to-desc" id="toDesc">The signature. A blue-based red that makes teeth look whiter and rooms look smaller.</p>
-        <div class="to-finish" role="radiogroup" aria-label="Finish">
-          <button role="radio" aria-checked="true" class="is-on" data-finish="0">Matte</button>
-          <button role="radio" aria-checked="false" data-finish="1">Satin</button>
-          <button role="radio" aria-checked="false" data-finish="2">Gloss</button>
-        </div>
-        <div class="to-buy">
-          <p class="to-price">$34 <span>3.5 g · refillable</span></p>
-          <button class="btn btn-bone add-to-bag" id="toAdd" data-id="velvet-lip" data-name="Velvet Lip" data-price="34" data-color="#b3121f" data-shade="Rouge Lapis"><span>Add to bag</span></button>
-        </div>
+      <div class="book-card" data-reveal>
+        <p class="label"><svg><use href="#i-spark" /></svg><span>Book a Session</span><i></i></p>
+        <h2 class="sec-title sec-title-md">Look Radiant,<br />Feel Extraordinary</h2>
+        <p class="sec-text">Book a professional makeup session with our expert artists.</p>
+        <button class="btn-outline btn-outline-lg magnetic" data-book><span>Book Now</span><svg><use href="#i-arrow" /></svg></button>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- ============ SHOP : the collection as an index ============ -->
-  <section class="shop" id="shop" data-theme="light">
-    <header class="sec-head sec-head-row">
-      <div>
-        <p class="kicker"><span>(03)</span> The collection</p>
-        <h2 class="sec-title">Eight things, <em>done properly.</em></h2>
+    <article class="about" id="about" data-tone="light">
+      <div class="about-copy">
+        <p class="label" data-reveal><svg><use href="#i-spark" /></svg><span>About Pearl</span><i></i></p>
+        <h2 class="sec-title sec-title-md" data-split>Beauty<br />Redefined</h2>
+        <p class="sec-text" data-reveal>At Pearl, we believe makeup is more than colour — it's confidence, self-love and timeless beauty.</p>
+        <div class="story" id="story"><p>Pearl began at a dressing table, with one artist and a jar of loose powder. Every shade we make is tested on deep, warm and fair skin before it leaves the studio, because beauty should never need translating.</p></div>
+        <button class="link-arrow link-dark" id="storyBtn" aria-expanded="false" aria-controls="story"><span>Our Story</span><svg><use href="#i-arrow" /></svg></button>
       </div>
-      <div class="filters" role="group" aria-label="Filter products">
-        <button aria-pressed="true" class="is-on" data-f="all">All <sup>08</sup></button>
-        <button aria-pressed="false" data-f="lips">Lips <sup>02</sup></button>
-        <button aria-pressed="false" data-f="face">Face <sup>02</sup></button>
-        <button aria-pressed="false" data-f="eyes">Eyes <sup>01</sup></button>
-        <button aria-pressed="false" data-f="body">Skin &amp; more <sup>03</sup></button>
+      <div class="about-media" id="aboutMedia">
+        <img src="assets/img/about-silhouette.webp" alt="Profile silhouette of a woman with a pearl earring" loading="lazy" />
       </div>
-    </header>
-
-    <ul class="plist" id="plist">
-      <li class="prow" data-cat="lips" data-img="assets/img/card-lipstick-pink.webp" style="--c:#b3121f">
-        <span class="pr-no">01</span>
-        <img class="pr-thumb" src="assets/img/card-lipstick-pink.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Velvet Lip <em>lipstick</em></h3>
-        <span class="pr-meta"><i style="--d:#b3121f"></i><i style="--d:#6e2433"></i><i style="--d:#b97862"></i><i style="--d:#2a39d8"></i> 8 shades</span>
-        <span class="pr-price">$34</span>
-        <button class="pr-add add-to-bag" data-id="velvet-lip" data-name="Velvet Lip" data-price="34" data-color="#b3121f" data-shade="Rouge Lapis" aria-label="Add Velvet Lip to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="lips" data-img="assets/img/card-lipstick-nude.webp" style="--c:#b97862">
-        <span class="pr-no">02</span>
-        <img class="pr-thumb" src="assets/img/card-lipstick-nude.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Silk Balm <em>tinted balm</em></h3>
-        <span class="pr-meta"><i style="--d:#b97862"></i><i style="--d:#cf7586"></i><i style="--d:#a94a32"></i> 4 tints</span>
-        <span class="pr-price">$26</span>
-        <button class="pr-add add-to-bag" data-id="silk-balm" data-name="Silk Balm" data-price="26" data-color="#b97862" data-shade="Nude Silk" aria-label="Add Silk Balm to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="face" data-img="assets/img/card-blush.webp" style="--c:#cf7586">
-        <span class="pr-no">03</span>
-        <img class="pr-thumb" src="assets/img/card-blush.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Cheek Pigment <em>loose blush</em></h3>
-        <span class="pr-meta"><i style="--d:#cf7586"></i><i style="--d:#e0907a"></i><i style="--d:#8c5446"></i> 5 tones</span>
-        <span class="pr-price">$36</span>
-        <button class="pr-add add-to-bag" data-id="cheek-pigment" data-name="Cheek Pigment" data-price="36" data-color="#cf7586" data-shade="Peony" aria-label="Add Cheek Pigment to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="face" data-img="assets/img/card-powder.webp" style="--c:#c9a27a">
-        <span class="pr-no">04</span>
-        <img class="pr-thumb" src="assets/img/card-powder.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Veil Powder <em>setting powder</em></h3>
-        <span class="pr-meta"><i style="--d:#efd7c2"></i><i style="--d:#d9b38e"></i><i style="--d:#a8754e"></i><i style="--d:#6b4128"></i> 4 tones</span>
-        <span class="pr-price">$40</span>
-        <button class="pr-add add-to-bag" data-id="veil-powder" data-name="Veil Powder" data-price="40" data-color="#d9b38e" data-shade="Sand" aria-label="Add Veil Powder to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="eyes" data-img="assets/img/card-eyeliner.webp" style="--c:#2b3df5">
-        <span class="pr-no">05</span>
-        <img class="pr-thumb" src="assets/img/card-eyeliner.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Ink Liner <em>liquid liner</em></h3>
-        <span class="pr-meta"><i style="--d:#111"></i><i style="--d:#2b3df5"></i><i style="--d:#6b4128"></i> 3 inks</span>
-        <span class="pr-price">$24</span>
-        <button class="pr-add add-to-bag" data-id="ink-liner" data-name="Ink Liner" data-price="24" data-color="#2b3df5" data-shade="Lapis" aria-label="Add Ink Liner to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="body" data-img="assets/img/card-serum.webp" style="--c:#d9a54a">
-        <span class="pr-no">06</span>
-        <img class="pr-thumb" src="assets/img/card-serum.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Glow Serum <em>skin</em></h3>
-        <span class="pr-meta">30 ml · niacinamide + squalane</span>
-        <span class="pr-price">$58</span>
-        <button class="pr-add add-to-bag" data-id="glow-serum" data-name="Glow Serum" data-price="58" data-color="#d9a54a" aria-label="Add Glow Serum to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="body" data-img="assets/img/card-nails-dark.webp" style="--c:#5a3a2c">
-        <span class="pr-no">07</span>
-        <img class="pr-thumb" src="assets/img/card-nails-dark.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Lacquer <em>nail colour</em></h3>
-        <span class="pr-meta"><i style="--d:#111"></i><i style="--d:#8a4a22"></i><i style="--d:#b3121f"></i><i style="--d:#f0c4c8"></i> 12 shades</span>
-        <span class="pr-price">$18</span>
-        <button class="pr-add add-to-bag" data-id="lacquer" data-name="Lacquer" data-price="18" data-color="#1b1416" data-shade="Onyx" aria-label="Add Lacquer to bag"><span>Add</span><b>+</b></button>
-      </li>
-      <li class="prow" data-cat="body" data-img="assets/img/card-perfume.webp" style="--c:#c8892e">
-        <span class="pr-no">08</span>
-        <img class="pr-thumb" src="assets/img/card-perfume.webp" alt="" loading="lazy" />
-        <h3 class="pr-name">Eau de Lapis <em>parfum</em></h3>
-        <span class="pr-meta">50 ml · iris, amber, blue musk</span>
-        <span class="pr-price">$120</span>
-        <button class="pr-add add-to-bag" data-id="eau-de-lapis" data-name="Eau de Lapis" data-price="120" data-color="#c8892e" aria-label="Add Eau de Lapis to bag"><span>Add</span><b>+</b></button>
-      </li>
-    </ul>
-    <div class="pfloat" id="pfloat" aria-hidden="true"><div class="pfloat-in"><img id="pfloatImg" src="assets/img/card-lipstick-pink.webp" alt="" /></div></div>
-  </section>
-
-  <!-- ============ LOOKBOOK : pinned horizontal film ============ -->
-  <section class="lookbook" id="lookbook" data-theme="dark">
-    <div class="lb-pin">
-      <div class="lb-track" id="lbTrack">
-        <div class="lb-intro">
-          <p class="kicker"><span>(04)</span> Lookbook</p>
-          <h2 class="sec-title">Seen on <em>skin.</em></h2>
-          <p class="sec-sub">Seven faces, no retouching of the colour. Each look turns to colour as it reaches the centre.</p>
-        </div>
-        <figure class="lb-fig lb-tall"><div class="lb-img"><img src="assets/img/look-blue.webp" alt="Portrait of a woman lit in cool blue light" loading="lazy" /></div><figcaption><b>Look 01</b> Blue hour. Veil Powder in Porcelain, Silk Balm.</figcaption></figure>
-        <figure class="lb-fig lb-mid lb-low"><div class="lb-img"><img src="assets/img/look-deep.webp" alt="Portrait of a woman with a close crop and luminous deep skin" loading="lazy" /></div><figcaption><b>Look 02</b> Amara. Fig Leaf, Cheek Pigment in Cocoa.</figcaption></figure>
-        <blockquote class="lb-quote"><p>“Colour is a decision you make <em>every</em> morning.”</p><cite>— LAPIS, Manifesto N°01</cite></blockquote>
-        <figure class="lb-fig lb-tall"><div class="lb-img"><img src="assets/img/look-lipstick.webp" alt="A single red lipstick above a pool of crimson" loading="lazy" /></div><figcaption><b>Look 03</b> Rouge Lapis, after dark.</figcaption></figure>
-        <figure class="lb-fig lb-wide lb-high"><div class="lb-img"><img src="assets/img/lips-artist.webp" alt="Make-up artist applying lip colour with a fine brush" loading="lazy" /></div><figcaption><b>Look 04</b> Backstage. Rosewater, applied with a brush.</figcaption></figure>
-        <figure class="lb-fig lb-mid"><div class="lb-img"><img src="assets/img/look-pink.webp" alt="Portrait of a woman with a high bun and bare nude lips" loading="lazy" /></div><figcaption><b>Look 05</b> Noor. Nude Silk, Ink Liner in Noir.</figcaption></figure>
-        <figure class="lb-fig lb-tall lb-low"><div class="lb-img"><img src="assets/img/card-nails-dark.webp" alt="Hand with glossy black and tortoiseshell nails" loading="lazy" /></div><figcaption><b>Look 06</b> Lacquer in Onyx &amp; Tortoise.</figcaption></figure>
-        <figure class="lb-fig lb-mid lb-high"><div class="lb-img"><img src="assets/img/eyes-palette.webp" alt="Hands holding an open eyeshadow palette and brush" loading="lazy" /></div><figcaption><b>Look 07</b> The palette, open.</figcaption></figure>
-        <div class="lb-end">
-          <p class="lb-end-big">Your turn.</p>
-          <a class="btn btn-bone" href="#shop"><span>Shop every look</span></a>
-        </div>
-      </div>
-      <div class="lb-bar" aria-hidden="true"><span id="lbBar"></span></div>
-      <p class="lb-count" aria-hidden="true"><span id="lbNow">01</span> / 07</p>
-    </div>
-  </section>
-
-  <!-- ============ RITUAL : the frame opens into the screen ============ -->
-  <section class="ritual" id="ritual" data-theme="dark">
-    <div class="rt-pin">
-      <div class="rt-frame" id="rtFrame"><img src="assets/img/skin-dropper.webp" alt="A drop of amber serum falling from a glass bottle onto a palm" loading="lazy" /></div>
-      <div class="rt-copy">
-        <p class="kicker"><span>(05)</span> Ritual</p>
-        <h2 class="rt-title" id="rtTitle">Milled finer <em>than light.</em></h2>
-      </div>
-      <ol class="rt-steps" id="rtSteps">
-        <li><b>I.</b> Prep with Glow Serum, three drops warmed between your palms.</li>
-        <li><b>II.</b> Press Cheek Pigment where you would blush anyway.</li>
-        <li><b>III.</b> One swipe of Velvet Lip. Blot. Swipe again. Leave.</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ ATELIER ============ -->
-  <section class="atelier" id="atelier" data-theme="light">
-    <div class="at-inner">
-      <p class="kicker"><span>(06)</span> The Atelier</p>
-      <h2 class="at-title">Get the shade <em>before</em> it sells out.</h2>
-      <form class="at-form" id="atForm" novalidate>
-        <label class="sr-only" for="atEmail">Email address</label>
-        <input id="atEmail" type="email" placeholder="Your email" autocomplete="email" required />
-        <button class="btn btn-ink" type="submit"><span>Join the Atelier</span></button>
-        <p class="at-msg" id="atMsg" role="status"></p>
-      </form>
-      <ul class="at-perks">
-        <li>First access to limited shades</li>
-        <li>A birthday lipstick, engraved</li>
-        <li>Refills at half price, for life</li>
-      </ul>
-    </div>
+    </article>
   </section>
 
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="footer" data-theme="dark">
-  <div class="ft-sign" aria-hidden="true">
-    <svg viewBox="0 0 900 220"><text id="ftSign" x="450" y="150" text-anchor="middle">colour, always</text></svg>
-  </div>
+<footer class="footer" id="contact" data-tone="dark">
   <div class="ft-grid">
-    <nav aria-label="Shop links"><h4>Shop</h4><a href="#shop">Lips</a><a href="#shop">Face</a><a href="#shop">Eyes</a><a href="#shop">Skin &amp; scent</a></nav>
-    <nav aria-label="House links"><h4>House</h4><a href="#manifesto">Manifesto</a><a href="#tryon">Try on</a><a href="#lookbook">Lookbook</a><a href="#atelier">Atelier</a></nav>
-    <nav aria-label="Help links"><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Refills</a><a href="#">Contact</a></nav>
-    <div class="ft-note"><h4>LAPIS</h4><p>A colour house for faces that refuse to whisper. Vegan, cruelty-free, refillable.</p></div>
+    <div class="ft-brand">
+      <a class="logo logo-lg" href="#home">PEARL<svg class="logo-spark" aria-hidden="true"><use href="#i-spark" /></svg></a>
+      <p class="ft-tag">Be Bold. Be Beautiful.</p>
+    </div>
+    <div class="ft-mid">
+      <nav class="ft-links" aria-label="Footer">
+        <a href="#shop" data-action="shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#studio">Makeup Studio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="ft-social">
+        <a href="#" aria-label="Instagram"><svg><use href="#i-ig" /></svg></a>
+        <a href="#" aria-label="TikTok"><svg><use href="#i-tt" /></svg></a>
+        <a href="#" aria-label="YouTube"><svg><use href="#i-yt" /></svg></a>
+        <a href="#" aria-label="X"><svg><use href="#i-x" /></svg></a>
+        <a href="#" aria-label="Pinterest"><svg><use href="#i-pin" /></svg></a>
+      </div>
+    </div>
+    <form class="ft-news" id="newsForm" novalidate>
+      <label for="newsEmail">Join our beauty family</label>
+      <div class="ft-field">
+        <input id="newsEmail" type="email" placeholder="Your email address" autocomplete="email" required />
+        <button type="submit" aria-label="Join"><svg><use href="#i-arrow" /></svg></button>
+      </div>
+      <p class="ft-msg" id="newsMsg" role="status"></p>
+    </form>
   </div>
-  <div class="ft-word" aria-hidden="true"><svg viewBox="0 0 1000 210"><text x="500" y="186" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">LAPIS</text></svg></div>
-  <div class="ft-base"><span>© <span id="year">2026</span> LAPIS. A concept storefront.</span><a href="#top" class="link-swipe">Back to top ↑</a></div>
+  <div class="silk-band silk-foot" aria-hidden="true"><canvas id="silkB"></canvas></div>
+  <div class="ft-base">
+    <p>© <span id="year">2026</span> Pearl Beauty. All rights reserved.</p>
+    <p class="ft-legal"><a href="#">Privacy Policy</a><span>|</span><a href="#">Terms of Service</a><span>|</span><a href="#">Shipping Info</a></p>
+  </div>
 </footer>
 
+<!-- ============ SHOP PANEL ============ -->
+<aside class="panel shop" id="shop" aria-hidden="true" inert aria-label="Shop">
+  <div class="panel-veil" data-close></div>
+  <div class="panel-body">
+    <header class="panel-head">
+      <p class="label"><svg><use href="#i-spark" /></svg><span>The Collection</span></p>
+      <div class="panel-tools">
+        <button class="panel-bag" id="shopBag" aria-label="Open bag"><svg><use href="#i-bag" /></svg><span id="shopBagCount">0</span></button>
+        <button class="icon-btn" data-close aria-label="Close shop"><svg><use href="#i-close" /></svg></button>
+      </div>
+    </header>
+    <h3 class="panel-title">Shop Pearl</h3>
+    <ul class="shop-list" id="shopList">
+      <li class="product" data-id="foundation"><img src="assets/img/p-foundation.webp" alt="" loading="lazy" /><div><h4>Second-Skin Foundation</h4><p>40 shades · pearl-light finish</p><b>$48</b></div><button class="add" data-add="foundation" aria-label="Add Second-Skin Foundation to bag">Add</button></li>
+      <li class="product" data-id="lipstick"><img src="assets/img/p-lipstick.webp" alt="" loading="lazy" /><div><h4>Velvet Lip Colour</h4><p>Rosewood · 12-hour cream</p><b>$32</b></div><button class="add" data-add="lipstick" aria-label="Add Velvet Lip Colour to bag">Add</button></li>
+      <li class="product" data-id="compact"><img src="assets/img/p-compact.webp" alt="" loading="lazy" /><div><h4>Pearl Glow Compact</h4><p>Pressed powder · mirror case</p><b>$44</b></div><button class="add" data-add="compact" aria-label="Add Pearl Glow Compact to bag">Add</button></li>
+      <li class="product" data-id="brushes"><img src="assets/img/p-brushes.webp" alt="" loading="lazy" /><div><h4>The Artist's Brush Set</h4><p>Three brushes · gold ferrules</p><b>$68</b></div><button class="add" data-add="brushes" aria-label="Add The Artist's Brush Set to bag">Add</button></li>
+      <li class="product" data-id="palette"><img src="assets/img/p-palette.webp" alt="" loading="lazy" /><div><h4>Bronze Muse Palette</h4><p>Six shades · matte and shimmer</p><b>$52</b></div><button class="add" data-add="palette" aria-label="Add Bronze Muse Palette to bag">Add</button></li>
+      <li class="product" data-id="powder"><img src="assets/img/p-powder.webp" alt="" loading="lazy" /><div><h4>Silk Setting Powder</h4><p>Loose · translucent glow</p><b>$38</b></div><button class="add" data-add="powder" aria-label="Add Silk Setting Powder to bag">Add</button></li>
+    </ul>
+  </div>
+</aside>
+
 <!-- ============ BAG ============ -->
-<aside class="bag" id="bag" aria-hidden="true" inert aria-label="Your bag">
-  <div class="bag-veil" data-close></div>
-  <div class="bag-panel">
-    <header class="bag-head"><h3>Your bag</h3><button class="bag-close" data-close aria-label="Close bag">Close</button></header>
-    <p class="bag-ship" id="bagShip"></p>
+<aside class="panel bag" id="bag" aria-hidden="true" inert aria-label="Your bag">
+  <div class="panel-veil" data-close></div>
+  <div class="panel-body">
+    <header class="panel-head">
+      <p class="label"><svg><use href="#i-spark" /></svg><span>Your Bag</span></p>
+      <button class="icon-btn" data-close aria-label="Close bag"><svg><use href="#i-close" /></svg></button>
+    </header>
     <ul class="bag-list" id="bagList"></ul>
-    <p class="bag-empty" id="bagEmpty">Nothing here yet. Colour is waiting.</p>
+    <div class="bag-empty" id="bagEmpty"><p>Your bag is waiting for something beautiful.</p><button class="btn-pill btn-sm" data-action="shop"><span>Shop the Collection</span><i><svg><use href="#i-arrow" /></svg></i></button></div>
     <footer class="bag-foot">
       <p><span>Subtotal</span><b id="bagTotal">$0</b></p>
-      <button class="btn btn-ink" id="checkout"><span>Checkout</span></button>
+      <button class="btn-pill btn-wide" id="checkout"><span>Checkout</span><i><svg><use href="#i-arrow" /></svg></i></button>
     </footer>
   </div>
 </aside>
+
+<!-- ============ BOOKING ============ -->
+<div class="modal booking" id="booking" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="modal-veil" data-close></div>
+  <div class="modal-body">
+    <button class="icon-btn modal-x" data-close aria-label="Close booking"><svg><use href="#i-close" /></svg></button>
+    <form class="bk-form" id="bkForm" novalidate>
+      <p class="label"><svg><use href="#i-spark" /></svg><span>Book a Session</span></p>
+      <h3 class="modal-title" id="bookTitle">Your chair is waiting.</h3>
+      <fieldset class="bk-services">
+        <legend>Choose your session</legend>
+        <label><input type="radio" name="service" value="Signature Glam" checked /><span><b>Signature Glam</b><small>90 min · $120</small></span></label>
+        <label><input type="radio" name="service" value="Bridal Pearl" /><span><b>Bridal Pearl</b><small>2 h · $260</small></span></label>
+        <label><input type="radio" name="service" value="Soft Glow" /><span><b>Soft Glow</b><small>60 min · $85</small></span></label>
+        <label><input type="radio" name="service" value="Masterclass" /><span><b>Masterclass</b><small>2 h · $150</small></span></label>
+      </fieldset>
+      <div class="bk-row">
+        <label class="bk-field"><span>Date</span><input type="date" id="bkDate" required /></label>
+        <div class="bk-field"><span id="bkTimeLabel">Time</span><div class="bk-times" id="bkTimes" role="radiogroup" aria-labelledby="bkTimeLabel"></div></div>
+      </div>
+      <div class="bk-row">
+        <label class="bk-field"><span>Name</span><input type="text" id="bkName" autocomplete="name" required /></label>
+        <label class="bk-field"><span>Email</span><input type="email" id="bkEmail" autocomplete="email" required /></label>
+      </div>
+      <p class="bk-msg" id="bkMsg" role="status"></p>
+      <button class="btn-pill btn-wide" type="submit"><span>Confirm Booking</span><i><svg><use href="#i-arrow" /></svg></i></button>
+    </form>
+    <div class="bk-done" id="bkDone" hidden>
+      <span class="bk-pearl" aria-hidden="true"></span>
+      <h3 class="modal-title">See you soon, <em id="bkWho">beautiful</em>.</h3>
+      <p id="bkSummary"></p>
+      <button class="btn-outline btn-outline-lg" data-close><span>Done</span><svg><use href="#i-arrow" /></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOOK VIEWER ============ -->
+<div class="modal lookview" id="lookview" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="lvTitle">
+  <div class="modal-veil" data-close></div>
+  <div class="modal-body lv-body">
+    <button class="icon-btn modal-x" data-close aria-label="Close look"><svg><use href="#i-close" /></svg></button>
+    <figure class="lv-media"><img id="lvImg" src="assets/img/look-1.webp" alt="" /></figure>
+    <div class="lv-copy">
+      <p class="label"><svg><use href="#i-spark" /></svg><span id="lvNo">Look 01 / 03</span></p>
+      <h3 class="modal-title" id="lvTitle">Golden Hour</h3>
+      <p class="lv-text" id="lvText"></p>
+      <ol class="lv-steps" id="lvSteps"></ol>
+      <div class="lv-actions">
+        <button class="btn-pill btn-sm" id="lvBook"><span>Book this look</span><i><svg><use href="#i-arrow" /></svg></i></button>
+        <div class="lv-nav"><button class="round-btn round-dark" id="lvPrev" aria-label="Previous look"><svg><use href="#i-up" /></svg></button><button class="round-btn round-dark" id="lvNext" aria-label="Next look"><svg><use href="#i-down" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEARCH ============ -->
+<div class="modal search" id="search" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Search">
+  <div class="modal-veil" data-close></div>
+  <div class="search-body">
+    <label class="sr-only" for="searchInput">Search Pearl</label>
+    <input id="searchInput" type="search" placeholder="Search foundation, lipstick, looks…" autocomplete="off" />
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/fluid.js"></script>
-<script src="js/lip-masks.js"></script>
-<script src="js/tryon.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/pearlnav.js"></script>
+<script src="js/scene.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

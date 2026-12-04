@@ -1,75 +1,62 @@
-# LAPIS: colour is the statement
+# PEARL: The Art of Beauty
 
-A concept storefront for a fictional colour cosmetics house. It's a static site with no build step and no framework.
-
-The art direction is the idea: **every photograph on the page is black and white until you add colour.** Colour appears only through your hands: painting, choosing a shade, or bringing a look to the centre of the screen. The palette is ink, bone and lapis ultramarine, the pigment Egypt ground into eye colour.
+A luxury makeup website built from the PEARL design: espresso, champagne and pearl, Didone and Garamond type, with live WebGL pearls and silk. It's a static site with no build step and no framework.
 
 ## Run it
 
-Serve the folder over HTTP. The WebGL effects read the photos as textures, which browsers only allow over HTTP:
+Serve the folder over HTTP:
 
 ```bash
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-You can also open `index.html` straight from disk. The hero and try-on still work, but they use simpler fallbacks.
+Opening `index.html` straight from disk works too.
 
-## What happens on the page
+## The liquid pearl navigation
 
-| Section | The idea |
+The navbar is the signature piece.
+
+- **Desktop:** each link is a pearl on a gold thread.
+  - Scroll down and the six pearls run together like mercury into a single pearl, which shows the name of the section you're in.
+  - Reach for the nav and the drop splits back into six. The pearls lean toward your cursor, and a bead of liquid follows it along the thread, merging with each pearl it passes.
+  - The current section's pearl is larger and glows. Clicking a pearl makes it pulse.
+- **Mobile:**
+  - At the top of the page, the drop rests in the header.
+  - Scroll and it falls to your thumb, with a liquid tail.
+  - Tap it and a string of pearls rises out of it and curves into a column of links. Drag your finger over them and they swell under it.
+
+The pearls are metaballs drawn in a single fragment shader. A summed field gives the silhouette, a height field derived from it gives a sphere-like surface, and a nacre shader gives the shine: soft key light, tight specular, rose-gold rim and a thin-film shimmer. Without WebGL, CSS pearls stand in.
+
+## What else moves
+
+| Where | What happens |
 | --- | --- |
-| **Hero: paint her face** | A black-and-white portrait over a live WebGL fluid simulation (advection, vorticity confinement, pressure projection). Your cursor is a brush that pushes liquid pigment around the screen. Wherever the pigment lands on the photo, the photo turns to colour, with a wet stain at the edge of the paint. On load, an invisible artist paints her lips. |
-| **Lipstick navbar** | The menu button is a chrome-and-lacquer lipstick. Its bullet twists up as you read down the page. It also takes the colour of the section you're in: in the try-on, the shade you picked; in the shop, the product you hover. As you scroll down, the logo and links step aside and the lipstick stays as a floating pill. |
-| **Painted menu** | Opening the menu drags a giant bristle brush across the screen in ultramarine. Each link gets its own brush-stroke swatch on hover and previews a photo. |
-| **Manifesto** | The sentence fills in word by word as you read it. Small photos sit inline in the text. |
-| **Try on** | Eight shades shown as lipsticks; the chosen one twists up out of its case. The shade is swept across real lips from left to right, the way a bullet is applied, on three models with different skin tones. A WebGL shader recolours by luminance so lip texture and shine survive, with matte, satin and gloss finishes. Hold to compare with bare lips. |
-| **Shop** | The collection as a typographic index. Each row is wiped with its own shade under a rough brush edge, and the product photo follows your cursor, leaning with your speed. |
-| **Lookbook** | Scrolling down moves a film strip sideways. Each look turns to colour as it reaches the centre. |
-| **Ritual** | A small oval frame opens until the photo fills the screen, turning to colour as it opens. |
-| **Footer** | The signature "colour, always" writes itself in script. |
+| **Loader** | The word PEARL fills with pearl light while a bead runs along the thread, then the page opens like a curtain. |
+| **Hero** | The photo wipes in. The letters of PEARL rise one by one with a moving pearl sheen, and the swash draws itself. Real-time 3D pearls with depth of field float over the scene, shy away from your cursor, scatter when you click and sparkle. The photo and the letters lean with your cursor. |
+| **Silk** | Satin ribbons drawn in a shader flow between the hero and the collections, and along the footer. They twist, fold, catch the light and reach toward your cursor. |
+| **Our Collections** | The 1 / 4 slider moves a camera across the product photo to each product, with a light sweep and a progress ring. You can use the arrows, click, swipe or the keyboard. |
+| **Makeup Studio** | The photo wipes in. The look cards widen on hover, tilt toward your cursor and open a look viewer with step-by-step notes and a "Book this look" button. |
+| **Book a Session** | Loose powder lifts off the brush in the photo, more when you hover; your cursor kicks up powder too. The glass card has a rotating light border. Booking opens a form with services, dates and times. |
+| **About Pearl** | The silhouette opens in a circle; "Our Story" unfolds. |
+| **Shop and bag** | "Shop" opens a product panel. Adding to the bag sends a pearl flying into it. The bag is kept in `localStorage`. |
+| **Search** | Press `/` or the search icon to search products, looks and sections. |
 
-Everything respects `prefers-reduced-motion`. With reduced motion, the hero uses a calm 2D brush, scroll scenes are still driven by your own scroll, and there are no autonomous animations.
+Everything respects `prefers-reduced-motion`: animation becomes instant and the ambient motion stops.
+
+This is a demo storefront. Checkout, booking and the newsletter are not connected to a payment provider or a server: nothing is charged, sent or stored except the bag in your own browser.
 
 ## Structure
 
 ```
 index.html
 css/styles.css
-js/fluid.js       hero fluid simulation + colour reveal (2D brush fallback)
-js/tryon.js       lip recolouring shader, sweep, finishes (CSS fallback)
-js/lip-masks.js   the three lip masks inlined, so the fallback works from disk
-js/main.js        preloader, cursor, lipstick nav, menu, scroll scenes, shop, bag
-assets/img/       photography (WebP)
-assets/tryon/     try-on portraits and their hand-made lip masks
+js/gl.js         small WebGL helpers and the shared nacre shader
+js/pearlnav.js   the liquid pearl navigation (desktop + mobile)
+js/scene.js      hero pearls, silk ribbons, powder particles
+js/main.js       loader, cursor, reveals, slider, looks, booking, shop, bag, search
+assets/img/      photography (WebP)
 ```
-
-The bag is kept in `localStorage`. This is a demo storefront: checkout isn't connected to a payment provider, and the Atelier form doesn't send or store your email.
 
 ## Photography
 
-All photos come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license), which allows free commercial and non-commercial use. They were resized and converted to WebP.
-
-- One label was softened (`skin-dropper`).
-- `look-deep` was lightly colour-balanced.
-- The try-on portraits are crops: `ava` from `hero-red-lips`, `noor` from `look-pink`, `amara` from `look-deep`.
-
-Product and brand names on the site are fictional.
-
-| File | Source |
-| --- | --- |
-| hero-red-lips | https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec |
-| lips-artist | https://images.unsplash.com/photo-1487412947147-5cebf100ffc2 |
-| eyes-palette | https://images.unsplash.com/photo-1596704017254-9b121068fb31 |
-| skin-dropper | https://images.unsplash.com/photo-1515377905703-c4788e51af15 |
-| card-lipstick-pink | https://images.unsplash.com/photo-1591360236480-4ed861025fa1 |
-| card-lipstick-nude | https://images.unsplash.com/photo-1625093742435-6fa192b6fb10 |
-| card-blush | https://images.unsplash.com/photo-1503236823255-94609f598e71 |
-| card-powder | https://images.unsplash.com/photo-1515688594390-b649af70d282 |
-| card-eyeliner | https://images.unsplash.com/photo-1631214524020-7e18db9a8f92 |
-| card-serum | https://images.unsplash.com/photo-1617897903246-719242758050 |
-| card-nails-dark | https://images.unsplash.com/photo-1604654894610-df63bc536371 |
-| card-perfume | https://images.unsplash.com/photo-1588405748880-12d1d2a59f75 |
-| look-deep | https://images.unsplash.com/photo-1531123897727-8f129e1688ce |
-| look-pink | https://images.unsplash.com/photo-1531746020798-e6953c6e8e04 |
-| look-lipstick | https://images.unsplash.com/photo-1613255348289-1407e4f2f980 |
-| look-blue | https://images.unsplash.com/photo-1534528741775-53994a69daeb |
+All photos are cut from the PEARL design mockup supplied by its owner. They were cleaned (the navigation text baked into the hero was removed), upscaled 2x and sharpened. For sharper images, replace the files in `assets/img/` with the original high-resolution photos, keeping the same names.

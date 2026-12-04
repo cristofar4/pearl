@@ -1,11 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="g" cx=".35" cy=".3" r=".85">
-      <stop offset="0" stop-color="#5f6dff"/>
-      <stop offset=".55" stop-color="#2b3df5"/>
-      <stop offset="1" stop-color="#1622a0"/>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#2a1e15"/>
+      <stop offset="1" stop-color="#0f0b08"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".36" cy=".32" r=".75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".18" stop-color="#fbf2ec"/>
+      <stop offset=".55" stop-color="#e2c9bb"/>
+      <stop offset=".85" stop-color="#b08b7b"/>
+      <stop offset="1" stop-color="#7d5d50"/>
     </radialGradient>
   </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#g)"/>
-  <text x="33" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="38" fill="#ece6dc">L</text>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="30" cy="34" r="18" fill="url(#pearl)"/>
+  <path d="M48 8c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8z" fill="#f6ebe3"/>
 </svg>
