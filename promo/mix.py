@@ -54,7 +54,7 @@ def presence(x):
     return np.fft.irfft(X * g, n, axis=-1)
 
 
-def level(x, target_rms=0.11):
+def level(x, target_rms=0.3):
     voiced = np.abs(x) > 0.02 * np.max(np.abs(x))
     r = np.sqrt(np.mean(x[voiced] ** 2)) if voiced.any() else 1
     return x * (target_rms / max(r, 1e-6))
@@ -88,18 +88,19 @@ def main():
             continue
         x = read(p).mean(axis=0)
         x = presence(filt(x, lo=85, order=2))
-        x = level(x)
+        x = level(x) * 10 ** (line.get('gain', 0) / 20)   # optional per-line trim, in dB
         i = int(round(line['at'] * SR))
         k = min(len(x), n - i)
         vo[i:i + k] += x[:k]
         placed += 1
     if placed:
-        # soft-knee compression on the voice, then duck the music under it
+        # 2:1 compression on the voice's peaks, then duck the music under it,
+        # by about 9 dB, so the voice sits well over the bed
         env = follow(np.abs(vo), 0.004, 0.12)
-        gain = np.where(env > 0.12, (0.12 / np.maximum(env, 1e-9)) ** 0.5, 1.0)
+        gain = np.where(env > 0.36, (0.36 / np.maximum(env, 1e-9)) ** 0.5, 1.0)
         vo *= gain
         duck_env = follow((np.abs(vo) > 0.01).astype(float), 0.06, 0.35)
-        music *= 1 - 0.55 * duck_env
+        music *= 1 - 0.66 * duck_env
         # a small, warm room on the voice
         r = np.random.default_rng(3)
         m = int(0.9 * SR)

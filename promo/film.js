@@ -807,6 +807,8 @@
       var cta = $('#s7cta'), ctq = E.out(seg(t, 31.6, 32.5));
       css(cta, { opacity: ctq.toFixed(3), transform: 'translate(-50%,' + ((1 - ctq) * 30).toFixed(1) + 'px)' });
       $('#s7ctaSheen').style.left = lerp(-60, 140, E.io(seg(t, 32.6, 33.5))).toFixed(1) + '%';
+      // where to find it: the live site
+      letters($('#s7url')._ch, t, 32.2, 0.022, 0.9, E.out, function (s, q) { riseBlur(s, q, 14, 8, 0); });
     }
 
     /* ---------- overlays ---------- */
