@@ -1003,7 +1003,7 @@ html.gl-on .css-pearl { display: none; }
 .float-chip small { color: var(--muted); font-size: 12px; }
 .chip-a { left: 2%; top: 8%; animation: floaty 7s ease-in-out infinite; }
 .chip-b { right: -1%; top: 40%; animation: floaty 8s ease-in-out -2s infinite; }
-.chip-c { right: 50%; top: 31%; animation: floaty 9s ease-in-out -4s infinite; }
+.chip-c { right: 60%; top: 32%; animation: floaty 9s ease-in-out -4s infinite; }
 @keyframes floaty { 50% { translate: 0 -14px; } }
 .chip-swatch {
   width: 36px; height: 36px;
