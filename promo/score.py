@@ -174,6 +174,17 @@ def boom(vel=1.0, dur=2.6):
     return (np.tanh(1.8 * s) * 0.9 + crack) * vel
 
 
+def thump(vel=1.0):
+    # a short, tight hit for the camera punch-ins: weight in the low mids, not the sub
+    n = int(0.45 * SR)
+    t = tt(n)
+    f = 68 + 150 * np.exp(-t / 0.018)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.12)
+    knock = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.035) * 0.35
+    snap = filt(noise(n) * np.exp(-t / 0.004), lo=1200, hi=7000) * 0.3
+    return (np.tanh(1.6 * body) + knock + snap) * vel
+
+
 def riser(dur, f0=300, f1=6000, vel=1.0, seed=1):
     n = int(dur * SR)
     t = tt(n)
@@ -390,6 +401,9 @@ place(sfx, boom(0.5, 1.6), 24.0, gain=0.6)
 for i, tw in enumerate((24.6, 25.2, 25.8)):
     place(sfx, clap(1.0), tw, gain=0.35, pan=-0.3 + i * 0.3)
     place(sfx, bell(81 + [0, 2, 4][i], 1.2, idx=2.5, ratio=3.0, vel=0.3), tw, pan=-0.3 + i * 0.3)
+# the camera punches in on these hits
+for at, v in ((10.05, 0.85), (19.62, 0.85), (24.6, 0.5), (25.2, 0.35), (25.8, 0.6)):
+    place(sfx, thump(v), at - 0.004, gain=0.5)
 # into the end card
 place(sfx, riser(0.5, 500, 9000, 0.75, seed=33), 28.32)
 place(sfx, boom(1.0, 3.2), 28.8, gain=0.8)

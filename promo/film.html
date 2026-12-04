@@ -16,6 +16,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
   #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--esp); color: var(--text); font-family: var(--serif); }
+  /* the virtual camera: punch-ins move everything in frame, not the grain, vignette or leaks */
+  #cam { position: absolute; inset: 0; transform-origin: 0 0; }
   .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform, opacity; }
   .full { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   .abs { position: absolute; }
@@ -152,6 +154,7 @@
 </svg>
 
 <div id="stage">
+<div id="cam">
 
   <!-- S1: liquid pearls fuse, PEARL rises out of the thread -->
   <section class="scene" id="s1">
@@ -253,6 +256,7 @@
     <circle r="34" fill="rgba(246,235,227,.16)" /><path d="M0-52C3-14 14-3 52 0 14 3 3 14 0 52-3 14-14 3-52 0-14-3-3-14 0-52Z" fill="url(#sg)" /></svg></div>
   <div id="flare"></div>
   <div id="iris"></div>
+</div>
   <div id="leak"></div>
   <div id="vignette"></div>
   <canvas id="grain" width="960" height="540"></canvas>

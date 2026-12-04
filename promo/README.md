@@ -2,6 +2,8 @@
 
 A 36-second, 1080p, 30 fps promo built as code. The picture is an HTML composition, and every frame is a pure function of time. It reuses the site's real WebGL pearl, nacre and silk shaders. The score and sound design are synthesized from scratch and locked to the cuts.
 
+It is finished the way a camera would see it: real motion blur, punch-ins on the hits, and a graded, blooming image.
+
 | Time | Scene |
 | --- | --- |
 | 0–4.8 s | Six liquid pearls spiral in and fuse. PEARL rises out of a gold thread, and the pearl runs along the thread to become the logo's sparkle. The camera then zooms through the stem of the P into the next scene. |
@@ -17,13 +19,20 @@ A 36-second, 1080p, 30 fps promo built as code. The picture is an HTML compositi
 ```bash
 python3 -m http.server 8765                                   # from the repo root
 node promo/capture.js                                         # optional: refresh the site screens
-node promo/render.js --out /tmp/pearl-frames --workers 3      # 1080 PNG frames
+node promo/render.js --out /tmp/pearl-frames --workers 3      # 1080 frames, motion-blurred
 python3 promo/score.py /tmp/score.wav                         # music + sound design
 python3 promo/mix.py /tmp/score.wav promo/voiceover.json /tmp/vo /tmp/mix.wav
 promo/encode.sh /tmp/pearl-frames /tmp/mix.wav pearl-promo.mp4
 ```
 
-Preview any moment in a browser with `promo/film.html?t=12.5`.
+Preview any moment in a browser with `promo/film.html?t=12.5`. For a quick draft render without motion blur, add `--samples 1`.
+
+## Finishing
+
+- **Motion blur.** Each frame is the average of 4 sub-frames spread across a 180-degree shutter, and 8 on the whips, the zoom-through and the impacts. They are blended in linear light, the way a sensor integrates light, so highlights streak instead of going grey. The grain is fixed per frame, so it stays crisp. On the whips, a directional blur fills the gaps between the sub-frames.
+- **Camera.** The whole stage sits on a virtual camera. It punches in on every hit (the thread, the whip landings, the click, SHOP · BOOK · GLOW, the end card and the sparkle), aimed at the action, with a short shake and a little roll. It never shows past the edge of the frame. Each punch has a matching hit in the score.
+- **Lens.** On the hardest hits and the fastest moves, a chromatic fringe splits red and blue toward the corners, then settles.
+- **Grade.** In the encode: a tight bloom on the highlights, a wide warm halation, a soft filmic curve, and warm highlights.
 
 ## Voice-over
 

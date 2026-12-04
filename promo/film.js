@@ -449,12 +449,86 @@
     });
   })();
 
-  /* ================= THE TIMELINE ================= */
-  var prevPose = {};
-  function velocity(key, v) { var p = prevPose[key]; prevPose[key] = v; return p === undefined ? 0 : v - p; }
+  /* ---------------- whips: position as a function of time ---------------- */
+  // velocity is measured analytically over one frame, so any instant can be posed on its own
+  var DT = 1 / FPS;
+  function x2At(t) { return -W * E.inQ(seg(t, 9.3, 9.6)); }
+  function x3At(t) { return W * (1 - E.outQ(seg(t, 9.6, 10.05))); }
+  function y4At(t) { return -H * E.inQ(seg(t, 18.9, 19.2)); }
+  function y5At(t) { return H * (1 - E.outQ(seg(t, 19.2, 19.62))); }
+  function vel(f, t) { return f(t) - f(t - DT); }
+  // directional blur fills the gaps between the shutter's sub-frames on the fastest moves
+  function whipBlur(scene, filter, node, v, axis) {
+    var on = Math.abs(v) > 1;
+    scene.style.filter = on ? 'url(#' + filter + ')' : 'none';
+    if (on) { var s = Math.min(140, Math.abs(v) * 0.3).toFixed(1); node.setAttribute('stdDeviation', axis ? '0 ' + s : s + ' 0'); }
+  }
 
+  /* ---------------- camera: punch-ins and a short shake on every hit ---------------- */
+  var cam = $('#cam');
+  // [time, punch (extra scale), aim x, aim y, roll (deg), shake (px)]; aims of null are resolved after layout
+  var HITS = [
+    [2.25, 0.045, 960, 640, 0, 5],       // the thread hits, PEARL rises
+    [4.8, 0.03, 960, 540, 0, 3],         // through the P
+    [10.05, 0.022, 960, 540, 0.15, 4],   // the whip lands
+    [11.05, 0.012, 534, 900, 0, 2],      // shade pearls drop
+    [19.62, 0.022, 960, 540, -0.15, 4],  // the whip down lands
+    [23.44, 0.055, null, null, 0, 6],    // the click
+    [24.6, 0.04, 760, 540, -0.35, 5],    // SHOP
+    [25.2, 0.04, 960, 540, 0.3, 5],      // BOOK
+    [25.8, 0.05, 1160, 540, -0.25, 6],   // GLOW
+    [28.8, 0.035, 960, 540, 0, 4],       // the end card
+    [30.25, 0.026, null, null, 0, 3]     // the sparkle
+  ];
+  function camera(t) {
+    var k = 0, ax = 0, ay = 0, wsum = 0, roll = 0, sx = 0, sy = 0;
+    for (var i = 0; i < HITS.length; i++) {
+      var h = HITS[i], d = t - h[0];
+      if (d < 0 || d > 1.6) continue;
+      // two-frame attack, then a long eased settle
+      var env = (1 - Math.exp(-d / 0.03)) * Math.exp(-d / 0.34);
+      var w = h[1] * env;
+      k += w; ax += h[2] * w; ay += h[3] * w; wsum += w;
+      roll += h[4] * env;
+      var sh = h[5] * (1 - Math.exp(-d / 0.02)) * Math.exp(-d / 0.11);
+      sx += sh * Math.sin(d * 71 + i * 1.7) * 0.8;
+      sy += sh * Math.sin(d * 57 + i * 2.9);
+    }
+    if (wsum > 0) { ax /= wsum; ay /= wsum; } else { ax = W / 2; ay = H / 2; }
+    var s = 1 + k, th = roll * Math.PI / 180;
+    // the scaled frame must still cover the stage after roll and shake
+    var mx = (s - 1) * W / 2 - Math.abs(th) * H / 2, my = (s - 1) * H / 2 - Math.abs(th) * W / 2;
+    var tx = (W / 2 - ax) * (s - 1) + sx, ty = (H / 2 - ay) * (s - 1) + sy;
+    tx = clamp(tx, -Math.max(0, mx), Math.max(0, mx));
+    ty = clamp(ty, -Math.max(0, my), Math.max(0, my));
+    cam.style.transform = k < 1e-4 ? 'none' :
+      'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) translate(960px,540px) rotate(' + roll.toFixed(3) + 'deg) scale(' + s.toFixed(4) + ') translate(-960px,-540px)';
+  }
+
+  /* ---------------- lens: chromatic fringe on the fastest moments (applied by the renderer) ---------------- */
+  function lens(t) {
+    var ca = 0;
+    [[2.25, 1], [4.8, 1.2], [23.5, 1.1], [24.6, 0.7], [25.2, 0.7], [25.8, 0.8], [28.8, 0.8]].forEach(function (h) {
+      var d = t - h[0];
+      if (d >= 0) ca += h[1] * Math.exp(-d / 0.14);
+    });
+    ca += Math.min(1.4, (Math.abs(vel(x2At, t)) + Math.abs(vel(x3At, t)) + Math.abs(vel(y4At, t)) + Math.abs(vel(y5At, t))) / 500);
+    ca += 1.4 * E.inC(seg(t, 4.2, 4.8)) * (t < 4.8 ? 1 : 0);
+    return { ca: Math.min(2.2, ca) * 3 };   // fringe at the corners, in px
+  }
+
+  // sub-frames per output frame: more where things move fastest
+  var HOT = [[2.1, 3.5], [3.7, 4.9], [9.2, 10.15], [13.9, 14.7], [18.8, 19.75], [23.35, 24.45], [28.85, 30.6]];
+  function samples(frame) {
+    var t = frame / FPS;
+    for (var i = 0; i < HOT.length; i++) if (t >= HOT[i][0] && t <= HOT[i][1]) return 8;
+    return 4;
+  }
+
+  /* ================= THE TIMELINE ================= */
   function render(t, frame) {
     frame = frame === undefined ? Math.round(t * FPS) : frame;
+    camera(t);
 
     /* ---------- S1: genesis (0 – 4.8) ---------- */
     var on1 = t < 4.85;
@@ -524,12 +598,9 @@
     if (on2) {
       S.s2.style.clipPath = t < 4.8 ? 'url(#zoomClip)' : 'none';
       S.s2.style.opacity = seg(t, 3.55, 3.85).toFixed(3);
-      var wq = E.inQ(seg(t, 9.3, 9.6));
-      var x2 = -W * wq;
-      var v2 = velocity('x2', x2);
+      var x2 = x2At(t);
       S.s2.style.transform = 'translate3d(' + x2.toFixed(1) + 'px,0,0)';
-      S.s2.style.filter = Math.abs(v2) > 1 ? 'url(#mbx)' : 'none';
-      if (Math.abs(v2) > 1) mbx.setAttribute('stdDeviation', Math.min(140, Math.abs(v2) * 0.4).toFixed(1) + ' 0');
+      whipBlur(S.s2, 'mbx', mbx, vel(x2At, t), 0);
       // the window opens onto the full-frame portrait, then the camera pulls back into the hero layout
       var pb = E.io(seg(t, 4.75, 5.9));
       css($('#s2img'), { left: lerp(0, 560, pb).toFixed(1) + 'px', width: lerp(W, 1360, pb).toFixed(1) + 'px' });
@@ -558,11 +629,9 @@
     var on3 = t >= 9.55 && t < 14.6;
     show(S.s3, on3);
     if (on3) {
-      var x3 = W * (1 - E.outQ(seg(t, 9.6, 10.05)));
-      var v3 = velocity('x3', x3);
+      var x3 = x3At(t);
       S.s3.style.transform = 'translate3d(' + x3.toFixed(1) + 'px,0,0)';
-      S.s3.style.filter = Math.abs(v3) > 1 ? 'url(#mbx)' : 'none';
-      if (Math.abs(v3) > 1) mbx.setAttribute('stdDeviation', Math.min(140, Math.abs(v3) * 0.4).toFixed(1) + ' 0');
+      whipBlur(S.s3, 'mbx', mbx, vel(x3At, t), 0);
       var tilt = 1 - E.out(seg(t, 9.6, 10.9));
       $('#s3frame').style.transform = 'perspective(1800px) rotateY(' + (-12 * tilt).toFixed(2) + 'deg) scale(' + lerp(0.92, 1, 1 - tilt).toFixed(4) + ')';
       var cm = keys([[9.6, 1.16, 0.5, 0.5], [10.6, 1.0, 0.5, 0.5], [11.0, 1.0, 0.5, 0.5], [12.05, 1.4, 0.3, 0.52], [12.5, 1.42, 0.3, 0.52], [13.6, 1.42, 0.74, 0.55], [14.6, 1.5, 0.76, 0.55]], t);
@@ -597,11 +666,9 @@
       var ir = lerp(37, 2400, E.io(seg(t, 14.0, 14.6)));
       S.s4.style.clipPath = t < 14.6 ? 'circle(' + ir.toFixed(1) + 'px at ' + IRIS.x + 'px ' + IRIS.y + 'px)' : 'none';
       if (irisOn) css(iris, { left: (IRIS.x - ir) + 'px', top: (IRIS.y - ir) + 'px', width: (ir * 2) + 'px', height: (ir * 2) + 'px', opacity: (1 - seg(t, 14.3, 14.6)).toFixed(3) });
-      var y4 = -H * E.inQ(seg(t, 18.9, 19.2));
-      var v4 = velocity('y4', y4);
+      var y4 = y4At(t);
       S.s4.style.transform = 'translate3d(0,' + y4.toFixed(1) + 'px,0)';
-      S.s4.style.filter = Math.abs(v4) > 1 ? 'url(#mby)' : 'none';
-      if (Math.abs(v4) > 1) mby.setAttribute('stdDeviation', '0 ' + Math.min(140, Math.abs(v4) * 0.4).toFixed(1));
+      whipBlur(S.s4, 'mby', mby, vel(y4At, t), 1);
       var k4 = E.outC(seg(t, 14.0, 19.2));
       $('#s4img img').style.transform = 'scale(' + lerp(1.16, 1.02, k4).toFixed(4) + ') translateX(' + lerp(-30, 12, k4).toFixed(1) + 'px)';
       label($('#s4label'), t, 14.6);
@@ -640,11 +707,9 @@
     show(S.s5, on5);
     var flashA = 0;
     if (on5) {
-      var y5 = H * (1 - E.outQ(seg(t, 19.2, 19.62)));
-      var v5 = velocity('y5', y5);
+      var y5 = y5At(t);
       S.s5.style.transform = 'translate3d(0,' + y5.toFixed(1) + 'px,0)';
-      S.s5.style.filter = Math.abs(v5) > 1 ? 'url(#mby)' : 'none';
-      if (Math.abs(v5) > 1) mby.setAttribute('stdDeviation', '0 ' + Math.min(140, Math.abs(v5) * 0.4).toFixed(1));
+      whipBlur(S.s5, 'mby', mby, vel(y5At, t), 1);
       var k5 = E.outC(seg(t, 19.2, 24.2));
       var isc = lerp(1.14, 1.0, k5);
       $('#s5img img').style.transform = 'scale(' + isc.toFixed(4) + ')';
@@ -766,6 +831,12 @@
     await Promise.all($$('img').map(function (i) { return i.decode().catch(function () {}); }));
     buildWord();
     measure();
+    // aim the punch-ins that follow layout: the Book Now click and the end-card sparkle
+    HITS.forEach(function (h) {
+      if (h[2] !== null) return;
+      if (h[0] < 24) { h[2] = L.btn[0] + 40; h[3] = L.btn[1]; }
+      else { h[2] = L.logo[1] + 92; h[3] = L.logo[2] + (L.logo[3] - L.logo[2]) * 0.04; }
+    });
     return true;
   })();
 
@@ -773,9 +844,13 @@
 
   window.PEARL_FILM = {
     fps: FPS, duration: DURATION, ready: ready,
+    // shutter: the fraction of a frame the virtual camera's shutter is open (0.5 = 180 degrees)
+    shutter: 0.5,
+    samples: samples,
+    lens: lens,
+    // pose the stage at time t; frame seeds the grain, so every sub-frame of a frame shares it
     render: function (t, frame) { render(t, frame); return nextPaint(); },
-    // render a run of frames in order, so velocity-based motion blur sees the previous frame
-    seek: function (frame) { prevPose = {}; if (frame > 0) render((frame - 1) / FPS, frame - 1); render(frame / FPS, frame); return nextPaint(); }
+    seek: function (frame) { render(frame / FPS, frame); return nextPaint(); }
   };
 
   // preview: film.html?t=12.5 poses a single moment
