@@ -65,6 +65,7 @@ js/pearlnav.js   the liquid pearl navigation (desktop + mobile)
 js/scene.js      hero pearls, silk ribbons, powder particles
 js/main.js       loader, cursor, reveals, slider, looks, booking, shop, bag, search
 assets/img/      photography (WebP)
+promo/           the promo film: composition, renderer, score, mixer (see promo/README.md)
 ```
 
 ## Photography

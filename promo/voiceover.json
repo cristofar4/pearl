@@ -1,0 +1,16 @@
+{
+  "voice": "af_heart",
+  "speed": 0.92,
+  "lines": [
+    { "id": "01-pearl", "at": 2.55, "text": "Pearl." },
+    { "id": "02-more", "at": 5.25, "text": "More than makeup." },
+    { "id": "03-luxury", "at": 10.05, "text": "Luxury, in every shade." },
+    { "id": "04-studio", "at": 14.85, "text": "A studio for every look." },
+    { "id": "05-artists", "at": 19.75, "text": "Artists who bring out your glow." },
+    { "id": "06-shop", "at": 24.6, "text": "Shop." },
+    { "id": "07-book", "at": 25.2, "text": "Book." },
+    { "id": "08-glow", "at": 25.8, "text": "Glow." },
+    { "id": "09-pearl", "at": 29.45, "text": "Pearl." },
+    { "id": "10-art", "at": 30.7, "text": "The art of beauty." }
+  ]
+}

@@ -1,0 +1,34 @@
+# PEARL promo film
+
+A 36-second, 1080p, 30 fps promo built as code. The picture is an HTML composition, and every frame is a pure function of time. It reuses the site's real WebGL pearl, nacre and silk shaders. The score and sound design are synthesized from scratch and locked to the cuts.
+
+| Time | Scene |
+| --- | --- |
+| 0–4.8 s | Six liquid pearls spiral in and fuse. PEARL rises out of a gold thread, and the pearl runs along the thread to become the logo's sparkle. The camera then zooms through the stem of the P into the next scene. |
+| 4.8–9.6 s | "More than makeup." The portrait pulls back into the hero layout, with depth-of-field pearls and satin silk. |
+| 9.6–14.4 s | A whip pan with directional motion blur. "Luxury, in every shade": a camera move across the products, and eight shade pearls that drop in on springs. One pearl irises open into the studio. |
+| 14.4–19.2 s | "A studio for every look." The look cards rise at three depths and the middle one widens, then a vertical whip. |
+| 19.2–24 s | The booking card, with powder bursting off the brush. A pearl cursor clicks "Book Now" and the click blooms into light. |
+| 24–28.8 s | The real site on a laptop and a phone, scrolling. SHOP · BOOK · GLOW land on the beat. |
+| 28.8–36 s | The end card. The logo assembles over flowing silk, the sparkle flares, and "The Art of Beauty" and "Book your session" appear. |
+
+## Build it
+
+```bash
+python3 -m http.server 8765                                   # from the repo root
+node promo/capture.js                                         # optional: refresh the site screens
+node promo/render.js --out /tmp/pearl-frames --workers 3      # 1080 PNG frames
+python3 promo/score.py /tmp/score.wav                         # music + sound design
+python3 promo/mix.py /tmp/score.wav promo/voiceover.json /tmp/vo /tmp/mix.wav
+promo/encode.sh /tmp/pearl-frames /tmp/mix.wav pearl-promo.mp4
+```
+
+Preview any moment in a browser with `promo/film.html?t=12.5`.
+
+## Voice-over
+
+`voiceover.json` holds the script and each line's cue in seconds. `mix.py` takes one WAV per line from a folder, named `<id>.wav`. It places each line on its cue, cleans and levels it, adds a small room sound, and ducks the music under the voice. Lines without a WAV are skipped, so the film also mixes cleanly as music only.
+
+The WAVs can come from a voice artist's recording or from a text-to-speech engine. Either way, keep the `id` names, and the timing follows automatically.
+
+The final mix is mastered to -14 LUFS with a true peak of -1.5 dB, which is the loudness that streaming and social platforms target.
