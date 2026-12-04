@@ -80,6 +80,16 @@
       requestAnimationFrame(tick);
     }
     function open() {
+      // FLIP: measure where PEARL sits in the hero and send the loader's word there
+      var word = $('.loader-word'), title = $('#heroTitle');
+      if (!reduced && word && title) {
+        var a = word.getBoundingClientRect(), b = title.getBoundingClientRect();
+        var s = parseFloat(getComputedStyle(title).fontSize) / parseFloat(getComputedStyle(word).fontSize);
+        word.style.setProperty('--fx', (b.left - a.left).toFixed(1) + 'px');
+        word.style.setProperty('--fy', (b.top + b.height / 2 - (a.top + a.height / 2)).toFixed(1) + 'px');
+        word.style.setProperty('--fs', s.toFixed(4));
+        body.classList.add('is-flip');
+      }
       body.classList.add('is-ready');
       document.dispatchEvent(new CustomEvent('pearl:ready'));
       setTimeout(function () { body.classList.add('is-done'); }, 1500);
@@ -126,13 +136,8 @@
   });
 
   /* ================= REVEALS ================= */
-  $$('[data-split]').forEach(function (el) {
-    var lines = el.innerHTML.split(/<br\s*\/?>/i);
-    el.innerHTML = lines.map(function (l, i) {
-      return '<span class="sl"><span class="sw" style="transition-delay:' + (i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>';
-    }).join('');
-  });
-  var revealTargets = $$('[data-reveal], [data-split], #aboutMedia');
+  // headings are split into letters by motion.js
+  var revealTargets = $$('[data-reveal], [data-split], #aboutMedia, .label');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -149,23 +154,10 @@
     });
   } else revealTargets.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* ================= SCROLL STATE + PARALLAX ================= */
-  var heroCopy = $('.hero-copy'), studioImg = $('.studio-media img'), studio = $('#studio');
+  /* ================= SCROLL STATE ================= */
+  // the scroll-linked choreography lives in motion.js; here only the nav backdrop state
   var scrollQueued = false;
-  function onScroll() {
-    scrollQueued = false;
-    var y = scrollY;
-    body.classList.toggle('is-scrolled', y > 20);
-    if (reduced) return;
-    if (heroCopy && y < innerHeight * 1.2 && innerWidth > 900) {
-      heroCopy.style.translate = '0 ' + (y * 0.28).toFixed(1) + 'px';
-      heroCopy.style.opacity = clamp(1 - y / (innerHeight * 0.75), 0, 1).toFixed(3);
-    }
-    if (studioImg) {
-      var r = studio.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) studioImg.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px');
-    }
-  }
+  function onScroll() { scrollQueued = false; body.classList.toggle('is-scrolled', scrollY > 20); }
   addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
@@ -559,7 +551,7 @@
     ['Book a Session', 'Professional makeup with our artists', '#book', 'assets/img/powder-brush.webp'],
     ['About Pearl', 'Beauty redefined', '#about', 'assets/img/about-silhouette.webp']
   ].map(function (s) {
-    return { kind: 'Page', title: s[0], extra: s[1], img: s[3], run: function () { closeLayer(search); var t = $(s[2]); if (t) t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } };
+    return { kind: 'Page', title: s[0], extra: s[1], img: s[3], run: function () { closeLayer(search); var t = $(s[2]); if (t) { if (window.PearlScroll) PearlScroll.to(t); else t.scrollIntoView(); } } };
   }));
   function renderSearch() {
     var q = sInput.value.trim().toLowerCase();

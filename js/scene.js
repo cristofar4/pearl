@@ -120,6 +120,8 @@
         var bx = p.fx * W + (reduced ? 0 : Math.sin(t * (0.21 + depth * 0.1) + p.ph) * (10 + depth * 26));
         var by = p.fy * H + (reduced ? 0 : Math.sin(t * (0.17 + depth * 0.08) + p.ph * 1.3) * (8 + depth * 18));
         by -= scrollY * (0.08 + depth * 0.45);
+        // while the page is moving, the nearer pearls trail behind it a little
+        if (!reduced && window.PearlScroll) by += Math.max(-90, Math.min(90, PearlScroll.v * 0.035 * depth));
         if (!reduced) {
           // shy away from the cursor
           var dx = bx + p.ox - mx, dy = by + p.oy - my, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) + 0.001;
@@ -206,13 +208,16 @@
     if (!gl) return;
     var prog = P.program(gl, SILK_FS, ['uRes', 'uT', 'uM', 'uR1', 'uR2', 'uMid']);
     if (!prog) return;
-    var visible = false, pull = 0, my = 0.5, mxu = 0.5, t0 = Math.random() * 40;
+    var visible = false, pull = 0, my = 0.5, mxu = 0.5, t0 = Math.random() * 40, st = 0;
     P.whenVisible(canvas, function (v) { visible = v; });
     var last = performance.now() / 1000;
     function frame() {
       requestAnimationFrame(frame);
       var now = performance.now() / 1000, dt = Math.min(0.05, now - last);
       last = now;
+      // the silk ripples faster while you scroll
+      var sv = window.PearlScroll ? Math.min(5, Math.abs(PearlScroll.v) / 350) : 0;
+      st += dt * (1 + sv);
       if (!visible || !canvas.clientWidth) return;
       P.fit(canvas, gl, 1.5);
       var r = canvas.getBoundingClientRect();
@@ -226,7 +231,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       prog.use();
       gl.uniform2f(prog.u.uRes, canvas.width, canvas.height);
-      gl.uniform1f(prog.u.uT, reduced ? t0 : t0 + now);
+      gl.uniform1f(prog.u.uT, reduced ? t0 : t0 + st);
       gl.uniform3f(prog.u.uM, mxu, pull, my);
       gl.uniform4fv(prog.u.uR1, r1);
       gl.uniform4fv(prog.u.uR2, r2);
